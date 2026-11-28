@@ -1,4 +1,5 @@
 # Suppression of electronic pair order for slow lattice phonons
+Research record: [Suppression of electronic pair order for slow lattice phonons](https://supermatics.io/research/slow-phonon-pair-suppression).
 
 Davis Rens, SuperMatics Inc. (ORCID 0000-0001-5839-5197).
 
