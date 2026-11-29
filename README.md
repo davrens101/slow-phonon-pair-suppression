@@ -14,3 +14,11 @@ For the finite Lean lemmas, enter `lean/`, install the pinned toolchain and run 
 To build the paper, run `tectonic main.tex` from `note/`, or run `pdflatex main.tex`, `bibtex main`, and `pdflatex main.tex` twice more. The source includes citations only, not third-party papers.
 
 Code is licensed under Apache-2.0; the paper is available under CC BY 4.0. DOI links resolve once the records are published. The GitHub Zenodo integration is not enabled for this repository.
+
+## How to cite
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24366508.svg)](https://doi.org/10.5281/zenodo.24366508)
+
+For citation, see the associated Zenodo records: [Suppression of electronic pair order for slow lattice phonons](https://doi.org/10.5281/zenodo.24366508); [Replay supplement for Suppression of electronic pair order for slow lattice phonons](https://doi.org/10.5281/zenodo.24366511).
+
+See [CITATION.cff](CITATION.cff) for citation metadata.
