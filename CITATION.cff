@@ -3,6 +3,10 @@ message: Please cite the original preprint (10.5281/zenodo.24366508) and its rep
 abstract: >-
   The paper proves a slow-phonon bound on fixed local electronic pair correlations in
   the spinful Holstein and bond Su-Schrieffer-Heeger models under stated conditions.
+  The stated upper bound on the algebraic-correlation temperature decreases as the
+  square root of phonon energy at fixed hopping and positive coupling. An upper bound
+  proportional to phonon energy remains open at fixed regular filling and fixed
+  positive coupling relative to hopping.
   It is not a general ceiling on superconductivity, a finite-mass helicity theorem,
   or a prediction of a nonzero transition.
 title: Suppression of electronic pair order for slow lattice phonons

@@ -5,9 +5,9 @@ Revision date: 30 November 2026. Baseline: `origin/main` at
 
 Built locally with Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795952422`. The `origin/main`
 source baseline produced an 8-page PDF, 120215 bytes, SHA-256
-`2586807f4d209b41eddd5360b1329d22c6086dee92e6e89415b9ca745113c7b6`. The clean archive
-of source commit `a3b9270` produced the tracked `note/main.pdf`: 11 pages, 186182 bytes,
-SHA-256 `dd5ac9a9ac772922e16507ed6feac01b63ebbe44cdf39004720e9c3c60be148a`.
+`2586807f4d209b41eddd5360b1329d22c6086dee92e6e89415b9ca745113c7b6`.
+The revised `note/main.pdf` has 11 pages, 186142 bytes, SHA-256
+`b50e64284bec41cd20eb9b1cac12ed9590a62d47f3a0888bb5b2df9872cb3e96`.
 The revision has not been deposited. The original paper and replay DOIs continue to
 identify their version 1.0.0 deposits.
 
@@ -23,7 +23,7 @@ conditions-and-scope table. The citation abstract describes the result; the vers
 fields still refer to the original deposits. The PDF metadata identifies the paper and Davis
 Rens as author. The summary retains the strict comparison near, but not at, van Hove filling.
 
-## Review disposition
+## First review disposition
 
 1. Retained the `texlive-latex-extra` dependency for `placeins` in the Ubuntu paper job. The compile, log, DOI, and URL assertions are unchanged.
 2. Retained the README results table with the ordered spin-orbital index, full decay conditions, positive-root equation, charge-two definition, ordinary BKT implication without a jump assumption, and explicit exclusions.
@@ -32,6 +32,12 @@ Rens as author. The summary retains the strict comparison near, but not at, van 
 5. Retained the bibliography's written-out issue and page ranges and the rendered em/en dash check without replacing the source or reference checks.
 6. Tracked the verified manuscript PDF, linked it from the README, and refreshed the build facts and manifest. The citation abstract describes the science, not the build.
 7. Retained removal of the stale claim that the DOI links were awaiting publication.
+
+## Second review disposition
+
+1. Restored manuscript disclosure fidelity to `origin/main` per the owner decision. No disclosure blocks are present in either version.
+2. Table 1 identifies the unique positive root of the decay threshold equation. The theorem statement is unchanged.
+3. The manuscript and README separate the proved square-root order of the threshold from the open question of an $O(\Omega)$ upper bound on $k_BT_{\rm pair}$ at fixed regular filling and fixed $u>0$. Neither determines transition-temperature scaling.
 
 ## Figures and sources
 
@@ -53,12 +59,13 @@ in the text and finish before Appendix A. No float-only pages, mid-sentence floa
 breaks, or figure text collisions were found. The Tectonic log showed no undefined
 citations or references, overfull boxes, or badness 10000.
 
-The declared TeX packages installed in an isolated Ubuntu 24.04 environment, and
+During the first review, the declared TeX packages installed in an isolated Ubuntu 24.04 environment, and
 `kpsewhich` resolved `placeins.sty`. The workflow's unchanged build and reference
 commands exited 0: three pdfLaTeX passes, BibTeX, the log and rendered dash checks,
-10 DOI strings, and four annotation URLs. The source prose check and the same
-DOI, URL, and dash assertions on the Tectonic PDF also passed. Hosted CI, Lean,
-and the replay were not rerun for this revision.
+10 DOI strings, and four annotation URLs. The second review fixes passed the source
+and rendered prose checks, including the 10 DOI strings and four required URLs in
+the Tectonic PDF. Hosted CI, the Ubuntu pdfLaTeX job, Lean, and the replay were
+not rerun for the second review fixes.
 
 ## Protected statement and disclosure comparison
 
@@ -73,7 +80,7 @@ import re, subprocess
 def source(ref):
     return subprocess.check_output(['git', '-C', '.', 'show', f'{ref}:note/main.tex'])
 
-base, inherited = source('origin/main'), source('a3b9270')
+base = source('origin/main')
 now = Path('note/main.tex').read_bytes()
 env = re.compile(rb'\\begin\{(theorem|lemma|proposition|corollary|conjecture|definition)\}(.*?)\\end\{\1\}', re.S)
 refs = re.compile(rb'\\(?:label|ref|eqref|autoref)\s*\{[^}]*\}')
@@ -83,11 +90,9 @@ def statements(text):
 assert statements(base) == statements(now) and sum(statements(base).values()) == 2
 assert env.findall(base.replace(b'[Static endpoint]', b'[Static endpoint]\\label{thm:static}')) == env.findall(now)
 print('Normalized statement diff: empty (2 statements); raw difference: static theorem label only')
-disclosure = re.compile(rb'^\\paragraph\{(Funding|AI use|Competing interests)\.\}[^\r\n]*', re.M)
-assert not disclosure.findall(base)
-assert len(disclosure.findall(inherited)) == 2
-assert [m.group() for m in disclosure.finditer(inherited)] == [m.group() for m in disclosure.finditer(now)]
-print('Baseline: no disclosure blocks; final: inherited funding and AI disclosures unchanged byte-for-byte')
+disclosure = re.compile(rb'^\s*\\(?:paragraph|subsection|section)\*?\{(?:Funding|AI use|Competing interests)\.?\}', re.M | re.I)
+assert not disclosure.search(base) and not disclosure.search(now)
+print('Disclosure blocks: absent in both origin/main and revision')
 PY
 ```
 
@@ -95,14 +100,8 @@ Output:
 
 ```text
 Normalized statement diff: empty (2 statements); raw difference: static theorem label only
-Baseline: no disclosure blocks; final: inherited funding and AI disclosures unchanged byte-for-byte
+Disclosure blocks: absent in both origin/main and revision
 ```
-
-The baseline contains no funding, AI-use, or competing-interests statement. The
-funding and AI-use disclosures added in `a3b9270` were retained without edits. That
-commit records the AI-use wording as copied from `holstein-strong-coupling-pair-bound`
-at `532143a03c580cf822882e869f0c31d8f2aca897`. No standalone competing-interests
-statement was added; the funding disclosure states the author's employment.
 
 ## Statement corrections
 

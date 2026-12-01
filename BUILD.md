@@ -16,8 +16,8 @@ New-Item -ItemType Directory -Path '_readable' -Force | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Tectonic exited with $LASTEXITCODE" }
 ```
 
-The tracked PDF is 11 pages, 186182 bytes, SHA-256
-`dd5ac9a9ac772922e16507ed6feac01b63ebbe44cdf39004720e9c3c60be148a`.
+The tracked PDF is 11 pages, 186142 bytes, SHA-256
+`b50e64284bec41cd20eb9b1cac12ed9590a62d47f3a0888bb5b2df9872cb3e96`.
 
 ## Two-times page renders
 
