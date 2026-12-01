@@ -22,7 +22,7 @@ This repository accompanies the paper [10.5281/zenodo.24366508](https://doi.org/
 
 ## Manuscript
 
-[Read the manuscript PDF](note/main.pdf). The DOI links above identify the original version 1.0.0 deposits.
+[Read the manuscript PDF](note/main.pdf) (11 pages). The DOI links above identify the original version 1.0.0 deposits. See [BUILD.md](BUILD.md) for the PDF size and SHA-256.
 
 ## Reproduce the checks
 

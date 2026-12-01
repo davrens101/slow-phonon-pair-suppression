@@ -5,11 +5,11 @@ Revision date: 30 November 2026. Baseline: `origin/main` at
 
 Built locally with Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795952422`. The `origin/main`
 source baseline produced an 8-page PDF, 120215 bytes, SHA-256
-`2586807f4d209b41eddd5360b1329d22c6086dee92e6e89415b9ca745113c7b6`. The readable revision
-produced an 11-page PDF, 184211 bytes, SHA-256
-`566c91be342f002f3f2b7107a8aedacceade6e9143422cff9a7e033b0040e3fc`. The revision remains
-local and has not been deposited. The original paper and replay DOIs continue to identify
-their version 1.0.0 deposits.
+`2586807f4d209b41eddd5360b1329d22c6086dee92e6e89415b9ca745113c7b6`. The clean archive
+of source commit `a3b9270` produced the tracked `note/main.pdf`: 11 pages, 186182 bytes,
+SHA-256 `dd5ac9a9ac772922e16507ed6feac01b63ebbe44cdf39004720e9c3c60be148a`.
+The revision has not been deposited. The original paper and replay DOIs continue to
+identify their version 1.0.0 deposits.
 
 ## Organization and claim scope
 
@@ -22,6 +22,16 @@ helicity result, or a nonzero transition. The README leads with a summary, a key
 conditions-and-scope table. The citation abstract describes the result; the version and DOI
 fields still refer to the original deposits. The PDF metadata identifies the paper and Davis
 Rens as author. The summary retains the strict comparison near, but not at, van Hove filling.
+
+## Review disposition
+
+1. Retained the `texlive-latex-extra` dependency for `placeins` in the Ubuntu paper job. The compile, log, DOI, and URL assertions are unchanged.
+2. Retained the README results table with the ordered spin-orbital index, full decay conditions, positive-root equation, charge-two definition, ordinary BKT implication without a jump assumption, and explicit exclusions.
+3. Retained the abstract's near-but-not-at van Hove qualifier, the pair-matrix and phonon-energy definitions, the expanded model and BKT acronyms, the Organisation map, and the spelled-out transition temperature in the caption.
+4. Retained the scaled phonon energy on the horizontal axis, the bare benchmark as a separate curve, and the certified witness ceilings separate from the exact-root curves.
+5. Retained the bibliography's written-out issue and page ranges and the rendered em/en dash check without replacing the source or reference checks.
+6. Tracked the verified manuscript PDF, linked it from the README, and refreshed the build facts and manifest. The citation abstract describes the science, not the build.
+7. Retained removal of the stale claim that the DOI links were awaiting publication.
 
 ## Figures and sources
 
@@ -37,8 +47,18 @@ Rens as author. The summary retains the strict comparison near, but not at, van 
   generates both figures from the proof route, the stated theorem formulas, and their
   normalized witness. No third-party figures or digitized data were used.
 
-Every final PDF page was rendered and reviewed at 2x as a 1224 by 1584 pixel image. The PDF
-and page renders are generated under `_readable/` and are not tracked.
+All 11 PDF pages were rendered and visually reviewed at 2x (1224 by 1584 pixels).
+The figure PNGs are 1354 and 1349 pixels wide. The two figures and the table are cited
+in the text and finish before Appendix A. No float-only pages, mid-sentence float
+breaks, or figure text collisions were found. The Tectonic log showed no undefined
+citations or references, overfull boxes, or badness 10000.
+
+The declared TeX packages installed in an isolated Ubuntu 24.04 environment, and
+`kpsewhich` resolved `placeins.sty`. The workflow's unchanged build and reference
+commands exited 0: three pdfLaTeX passes, BibTeX, the log and rendered dash checks,
+10 DOI strings, and four annotation URLs. The source prose check and the same
+DOI, URL, and dash assertions on the Tectonic PDF also passed. Hosted CI, Lean,
+and the replay were not rerun for this revision.
 
 ## Protected statement and disclosure comparison
 
@@ -50,31 +70,24 @@ from collections import Counter
 from pathlib import Path
 import re, subprocess
 
-def origin(repo, path):
-    return subprocess.check_output(['git', '-C', repo, 'show', 'origin/main:' + path], encoding='utf-8')
+def source(ref):
+    return subprocess.check_output(['git', '-C', '.', 'show', f'{ref}:note/main.tex'])
 
-old = origin('.', 'note/main.tex')
-new = Path('note/main.tex').read_text(encoding='utf-8')
-env = re.compile(r'\\begin\{(theorem|lemma|proposition|corollary|conjecture|definition)\}(.*?)\\end\{\1\}', re.S)
-refs = re.compile(r'\\(?:label|ref|eqref)\s*\{[^}]*\}')
+base, inherited = source('origin/main'), source('a3b9270')
+now = Path('note/main.tex').read_bytes()
+env = re.compile(rb'\\begin\{(theorem|lemma|proposition|corollary|conjecture|definition)\}(.*?)\\end\{\1\}', re.S)
+refs = re.compile(rb'\\(?:label|ref|eqref|autoref)\s*\{[^}]*\}')
 def statements(text):
-    return Counter((kind, ' '.join(refs.sub('', body).split())) for kind, body in env.findall(text))
+    return Counter((kind, b' '.join(refs.sub(b'', body).split())) for kind, body in env.findall(text))
 
-before, after = statements(old), statements(new)
-assert before == after
-assert env.findall(old.replace('[Static endpoint]', '[Static endpoint]\\label{thm:static}')) == env.findall(new)
-print(f'Normalized statement diff: empty ({before.total()} statements); raw difference: static theorem label only')
-pattern = re.compile(r'^\\paragraph\{(Funding|AI use|Competing interests)\.\} (.+)$', re.M)
-assert not pattern.findall(old)
-sibling = origin('../holstein-strong-coupling-pair-bound', 'paper/main.tex')
-funding = 'This work was supported by SuperMatics Inc., which employs the author and provided computing resources; no external grant was received.'
-ai = ('Independent proof reviews were carried out by separate AI agents.',
-      "AI agents generated proofs, certificates, code, and manuscript drafts and edits under D. Rens' direction and review.")
-assert all(sentence in sibling for sentence in ai)
-assert dict(pattern.findall(new)) == {'Funding': funding, 'AI use': ' '.join(ai)}
-assert not re.search(r'(?i)competing interests?|conflicts? of interest|financial interests?', sibling)
-print('Funding matches the authorized text; both AI-use sentences match sibling origin/main')
-print('Sibling does not supply a competing-interests sentence; the funding disclosure states employment')
+assert statements(base) == statements(now) and sum(statements(base).values()) == 2
+assert env.findall(base.replace(b'[Static endpoint]', b'[Static endpoint]\\label{thm:static}')) == env.findall(now)
+print('Normalized statement diff: empty (2 statements); raw difference: static theorem label only')
+disclosure = re.compile(rb'^\\paragraph\{(Funding|AI use|Competing interests)\.\}[^\r\n]*', re.M)
+assert not disclosure.findall(base)
+assert len(disclosure.findall(inherited)) == 2
+assert [m.group() for m in disclosure.finditer(inherited)] == [m.group() for m in disclosure.finditer(now)]
+print('Baseline: no disclosure blocks; final: inherited funding and AI disclosures unchanged byte-for-byte')
 PY
 ```
 
@@ -82,17 +95,14 @@ Output:
 
 ```text
 Normalized statement diff: empty (2 statements); raw difference: static theorem label only
-Funding matches the authorized text; both AI-use sentences match sibling origin/main
-Sibling does not supply a competing-interests sentence; the funding disclosure states employment
+Baseline: no disclosure blocks; final: inherited funding and AI disclosures unchanged byte-for-byte
 ```
 
-The baseline contains no funding, AI-use, or competing-interests statement. The funding
-sentence is the authorized addition. The two AI-use sentences are copied verbatim from
-`holstein-strong-coupling-pair-bound`, `origin/main` at
-`532143a03c580cf822882e869f0c31d8f2aca897`, `paper/main.tex`, under “Supporting material
-and disclosure.” That source has no competing-interests sentence to copy. No standalone
-declaration was added; the funding sentence discloses the author's employment and the
-company's support.
+The baseline contains no funding, AI-use, or competing-interests statement. The
+funding and AI-use disclosures added in `a3b9270` were retained without edits. That
+commit records the AI-use wording as copied from `holstein-strong-coupling-pair-bound`
+at `532143a03c580cf822882e869f0c31d8f2aca897`. No standalone competing-interests
+statement was added; the funding disclosure states the author's employment.
 
 ## Statement corrections
 

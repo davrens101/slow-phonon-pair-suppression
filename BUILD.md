@@ -1,4 +1,4 @@
-# Readable revision build record
+# Manuscript build
 
 The DOI records identify the original version 1.0.0 preprint and replay supplement.
 The PDF in this checkout, [`note/main.pdf`](note/main.pdf), is not a new deposit.
@@ -16,10 +16,8 @@ New-Item -ItemType Directory -Path '_readable' -Force | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Tectonic exited with $LASTEXITCODE" }
 ```
 
-The readable PDF is 11 pages, 184211 bytes, SHA-256
-`566c91be342f002f3f2b7107a8aedacceade6e9143422cff9a7e033b0040e3fc`. With the same
-command and epoch, the `origin/main` source baseline built to 8 pages, 120215 bytes, SHA-256
-`2586807f4d209b41eddd5360b1329d22c6086dee92e6e89415b9ca745113c7b6`.
+The tracked PDF is 11 pages, 186182 bytes, SHA-256
+`dd5ac9a9ac772922e16507ed6feac01b63ebbe44cdf39004720e9c3c60be148a`.
 
 ## Two-times page renders
 
