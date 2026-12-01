@@ -1,11 +1,8 @@
 # Readable revision build record
 
-Revision date: 30 November 2026. Source baseline: `origin/main` at
-`07e4f4776e6b3993bade682d3ca4b03c17f471f5`.
-
-The original version 1.0.0 preprint and replay supplement remain the versions identified by
-their DOI records. The readable manuscript is a local, un-deposited revision. The PDF and
-page renders are generated build artifacts under `_readable/` and are not tracked.
+The DOI records identify the original version 1.0.0 preprint and replay supplement.
+The PDF in this checkout, [`note/main.pdf`](note/main.pdf), is not a new deposit.
+Build logs and page renders go under `_readable/` and are not tracked.
 
 ## Pinned Tectonic build
 
@@ -50,9 +47,9 @@ The 11 page images are 1224 by 1584 pixels.
 `note/figures/make_figures.py` generates both vector figures and their PNG exports using
 Matplotlib and NumPy. `overview-path` is a proof-route schematic separating the annealed
 static endpoint from the positive-phonon argument. `bound-vs-benchmark` plots the positive
-roots of the theorem's sufficient temperature condition against the exact bare benchmark
-for the stated normalized witness. The curves are theorem bounds and a bare comparison, not
-measurements or transition temperatures. The README uses the PNG benchmark plot; the paper
+roots of the theorem's sufficient temperature condition and the bare benchmark against
+scaled phonon energy for the stated normalized witness. The curves are theorem bounds
+and a bare comparison, not measurements or transition temperatures. The README uses the PNG benchmark plot; the paper
 uses both vector PDFs. No third-party figure or data files are included.
 
 ## Clean archive build
@@ -71,10 +68,13 @@ try {
     New-Item -ItemType Directory -Path '_readable' -Force | Out-Null
     & 'D:/dev/tools/tectonic/tectonic.exe' -X compile note/main.tex --keep-logs --outdir _readable
     if ($LASTEXITCODE -ne 0) { throw "Tectonic exited with $LASTEXITCODE" }
+    $tracked = (Get-FileHash -Algorithm SHA256 note/main.pdf).Hash
+    $rebuilt = (Get-FileHash -Algorithm SHA256 _readable/main.pdf).Hash
+    if ($tracked -ne $rebuilt) { throw 'Clean archive PDF differs from note/main.pdf' }
 } finally {
     Pop-Location
 }
 ```
 
-`MANIFEST.sha256` covers the tracked source and build inputs except itself. In Git Bash, verify
-it with `sha256sum -c MANIFEST.sha256`.
+`MANIFEST.sha256` covers every tracked file except itself, including `note/main.pdf`.
+In Git for Windows, verify with `'/c/Program Files/Git/usr/bin/sha256sum.exe' -c MANIFEST.sha256`.

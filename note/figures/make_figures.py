@@ -79,7 +79,7 @@ def add_arrow(ax, start, end, color=DARK):
 
 
 def make_overview_path() -> None:
-    fig, ax = plt.subplots(figsize=(7.2, 3.5))
+    fig, ax = plt.subplots(figsize=(7.2, 3.2))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
@@ -107,7 +107,7 @@ def make_overview_path() -> None:
         BLUE,
     )
 
-    ax.text(0.015, 0.49, "Positive phonon energy", color=ORANGE, weight="bold", fontsize=9)
+    ax.text(0.015, 0.57, "Positive phonon energy", color=DARK, weight="bold", fontsize=9)
     boxes = [
         (0.015, 0.29, 0.205, "Nonzero temporal\nphonon modes", PALE_ORANGE, ORANGE),
         (0.275, 0.29, 0.205, "Connected expansion\ncharged insertions,\nfixed-density transfer", PALE_GREEN, GREEN),
@@ -184,7 +184,7 @@ def make_bound_plot() -> None:
     ax.text(
         0.02,
         0.97,
-        r"At $\xi=1/\sqrt{512}$: $Y=3/8$, $z_H\simeq0.205$, $z_S\simeq0.232$",
+        r"At $\xi_j=1/\sqrt{512}$: $Y=3/8$; certified ceilings $z_H<0.205$, $z_S<0.233$",
         transform=ax.transAxes,
         ha="left",
         va="top",

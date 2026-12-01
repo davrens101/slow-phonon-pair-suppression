@@ -27,29 +27,33 @@ ORCID 0000-0001-5839-5197}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study the spinful Holstein and bond SSH models without direct electron interactions as the lattice vibrations become slow at fixed hopping, spring constant, and force. At positive temperature in the annealed static limit, the electronic two-particle density matrix satisfies $0\le\Gamma\le I$ and the thermodynamic isothermal electronic helicity modulus vanishes. At positive phonon energy, we prove exponential decay of equal-time correlations between fixed finite-support electronic fields of opposite nonzero even charge under an explicit temperature condition; this gives an $O(\Omega^{1/2})$ upper bound on the defined algebraic-correlation temperature at fixed $t,U>0$. The result also gives a strict comparison region below a bare Fermi-surface benchmark, while a linear-in-$\Omega$ bound at fixed regular filling remains open.
+We study the spinful Holstein and bond Su-Schrieffer-Heeger (SSH) models without direct electron interactions as the lattice vibrations become slow at fixed hopping $t$, spring constant $K$, and force $F$. At positive temperature in the annealed static limit, the electronic two-particle density matrix $\Gamma$ on the normalized antisymmetric pair space satisfies $0\le\Gamma\le I$, where $I$ is the identity, and the thermodynamic isothermal electronic helicity modulus vanishes. At positive phonon energy $\Omega$, we prove exponential decay of equal-time correlations between fixed finite-support electronic fields of opposite nonzero even charge under an explicit temperature condition. At fixed $t,U>0$, with $U=F^2/K$, this gives an $O(\Omega^{1/2})$ upper bound on the defined algebraic-correlation temperature. The result also gives a nonempty strict comparison region below a bare Fermi-surface benchmark near, but not at, the square-lattice van Hove filling. A linear-in-$\Omega$ bound at fixed regular filling remains open.
 \end{abstract}
 
 \section{Overview}
-The question is whether slow lattice vibrations can support long-range electronic pair correlations in two square-lattice electron-phonon models without direct electron interactions. The hopping amplitude $t$, spring constant $K$, and force $F$ are held fixed as the ion mass $m$ grows. Thus $U=F^2/K$ stays fixed while the phonon energy $\Omega=\hbar\sqrt{K/m}$ decreases; temperature is written $\tau=k_BT$.
+Can slow lattice vibrations support long-range electronic pair correlations? We study two square-lattice models without direct electron interactions. As the ion mass $m$ grows at fixed $t$, $K$, and $F$, the phonon energy $\Omega=\hbar\sqrt{K/m}$ falls while $U=F^2/K$ stays fixed. Write $\tau=k_BT$.
 
 At the annealed static endpoint $\Omega=0$ and positive temperature, the normalized electronic pair-density matrix is bounded between zero and the identity, and the thermodynamic isothermal electronic helicity modulus vanishes under the ensemble conditions in Theorem~\ref{thm:static}. For $\Omega>0$, Theorem~\ref{thm:slow} gives a sufficient condition for exponential decay of equal-time correlations between fixed finite-support electronic fields of opposite nonzero even charge. It transfers to periodic thermodynamic canonical states at fixed interior density. Define $T_{\rm pair}$ as the supremum of temperatures with algebraic correlations of some fixed finite-support charge-two electronic field in these states, or zero if none. The theorem bounds this algebraic-correlation temperature; it does not predict a nonzero transition.
 
-Figure~\ref{fig:argument} separates the two theorem branches. The static endpoint is treated on its own; for $\Omega>0$, the proof controls nonzero temporal modes and a connected expansion with charged insertions, then transfers decay to fixed-density thermodynamic states. Proof details appear in Appendices~\ref{app:static} and~\ref{app:quantum}; the comparison argument is in Appendix~\ref{app:comparison}. The scope is limited to the stated local electronic fields: the result does not bound finite-mass helicity, order visible only through phonon-dressed operators, or a transition detectable only by helicity. The linear-in-$\Omega$ comparison at fixed regular filling remains open.
+Figure~\ref{fig:argument} shows both proof routes. The decay result does not bound finite-mass helicity, order visible only through phonon-dressed operators, or a transition detectable only by helicity.
 
-\begin{figure}[tbp]
+\paragraph{Organisation.} Section~\ref{sec:models} presents the models and theorems. Section~\ref{sec:comparison} compares the bound with the bare benchmark and summarizes the results in Table~\ref{tab:results}. Appendices~\ref{app:static}, \ref{app:quantum}, and~\ref{app:comparison} give the static proof, positive-energy proof, and comparison argument, respectively.
+
+\begin{figure}[!tb]
   \centering
-  \includegraphics[width=0.94\linewidth]{figures/overview-path.pdf}
-  \caption{Argument map for the two results. The static endpoint is treated separately; for positive phonon energy the nonzero temporal modes feed a connected expansion with charged insertions and a fixed-density transfer. Source: \texttt{note/figures/make\_figures.py}, arranged from the proof route in \texttt{note/main.tex}. This diagram is not data.}
+  \includegraphics[width=0.89\linewidth]{figures/overview-path.pdf}
+  \caption{Proof routes for the static endpoint and positive phonon energy. Schematic: \texttt{note/figures/make\_figures.py}, based on the arguments in \texttt{note/main.tex}.}
   \label{fig:argument}
 \end{figure}
 \FloatBarrier
-\section{Models and headline statements}
+\section{Models and headline statements}\label{sec:models}
 Take nearest-neighbor square tori of side $L$ with two spin species, bare hopping $-t$, and independent neutral harmonic oscillators. Write $\tau=k_BT$, $\beta=1/\tau$, $U=F^2/K$, and $\Omega=\hbar\sqrt{K/m}$. The energy coordinate $b=FX$ multiplies $B_\alpha$, the site occupation for Holstein or $\sum_\sigma(c_{i\sigma}^\dagger c_{j\sigma}+\mathrm{h.c.})$ on an undirected bond for bond Su-Schrieffer-Heeger (SSH). In both cases $\|B_\alpha\|\le2$. There are no direct electron interactions. At $\Omega=0$ use the Gaussian coordinate integral with variance $U/\beta$, weighted by the full electronic partition function. Subtract the free oscillator free energy throughout.
 
 \begin{theorem}[Static endpoint]\label{thm:static}
 At $\Omega=0$ and $\tau>0$, the electronic two-particle density matrix on the normalized antisymmetric two-particle space satisfies $0\le\Gamma\le I$, when indexed by ordered spin-orbital pairs $i<j$. The isothermal electronic helicity modulus vanishes in the thermodynamic limit at fixed finite chemical potential or fixed limiting canonical density $0<n<2$. The empty and full sectors have zero helicity at every volume; the full sector has $\Gamma=I$.
 \end{theorem}
+The slow-phonon result also applies to an ordinary Berezinskii-Kosterlitz-Thouless (BKT) transition detected by the local electronic fields specified below.
+
 \begin{theorem}[Slow-phonon regime]\label{thm:slow}
 For $t,U,\Omega>0$ set $(E,L_*)=(t,2^{26})$ for Holstein and $(t+U,2^{40})$ for bond SSH. If $\tau>0$ and
 \begin{equation}\label{eq:criterion}
@@ -64,20 +68,23 @@ An ordinary BKT transition detected by those fields obeys the bound without assu
 \end{theorem}
 
 
-\section{A quantitative comparison}
+\section{A quantitative comparison}\label{sec:comparison}
 For the bare benchmark, let $x=\Omega/t$, $u=U/t$, $e_j=E/t$, and $L_j=L_*$ for model $j$, where $j=H$ denotes Holstein and $j=S$ denotes bond SSH. Write $\xi_j=\sqrt{L_j}\,x$ and $z_j=\tau_*/t$. Define $Y=C_\infty x\sqrt{\lambda_{\rm FS}}$, with $\lambda_{\rm FS}=a_j(n)u$. Here $N_0$ is the bare density of states per spin per site, $\mu_0$ is the bare Fermi energy, $a_H=tN_0(\mu_0)$, and $a_S=4tN_0(\mu_0)[1+(\mu_0/(4t))^2]$. The exact benchmark coefficient is $C_\infty=\sqrt{\sup\sigma(\mathcal G_2)}/(2\pi)$, where $\mathcal G_2$ is the soft-kernel operator defined in Appendix~\ref{app:comparison}.
 
-For the normalized existence witness, fix $u=3/4$ and $C_\infty^2a_j(n)/L_j=96$, so $Y=\xi_j\sqrt{96u}$. The theorem root equation gives $z_j^4=u\xi_j^2(e_j+z_j)$. Figure~\ref{fig:bound} plots the positive roots for $e_H=1$ and $e_S=7/4$ against $Y$ over $1/4<Y<1/2$. The plotted roots are the theorem's sufficient upper bound, not a transition temperature or a measurement. At $\xi_j=1/\sqrt{512}$, the exact benchmark is $Y=3/8$ and the calculated roots are approximately $z_H=0.205$ and $z_S=0.232$.
+Figure~\ref{fig:bound} plots the positive roots for a normalized witness with $u=3/4$ and $C_\infty^2a_j(n)/L_j=96$. The horizontal axis is the scaled phonon energy $\xi_j$ over the interval where $1/4<Y<1/2$; the third curve is the bare benchmark $Y=\xi_j\sqrt{96u}$.
 
-\begin{figure}[tbp]
+\begin{figure}[!hb]
   \centering
   \includegraphics[width=0.94\linewidth]{figures/bound-vs-benchmark.pdf}
-  \caption{Positive root $z_j=\tau_*/t$ of Eq.~\eqref{eq:bound} and bare benchmark $Y$, plotted against $\xi_j=\sqrt{L_j}\,\Omega/t$. Parameters are $u=3/4$, $e_H=1$, $e_S=7/4$, and $C_\infty^2a_j/L_j=96$, the exact witness in Appendix~\ref{app:comparison}. The root satisfies $z_j^4=u\xi_j^2(e_j+z_j)$; the benchmark is $Y=\xi_j\sqrt{96u}$. This plots the bound, not a measurement or $T_c$. Source: \texttt{note/figures/make\_figures.py}, using Eqs.~\eqref{eq:bound} and \eqref{eq:linear} in \texttt{note/main.tex}.}
+  \caption{Positive root $z_j=\tau_*/t$ of Eq.~\eqref{eq:bound} and bare benchmark $Y$, plotted against $\xi_j=\sqrt{L_j}\,\Omega/t$. Parameters are $u=3/4$, $e_H=1$, $e_S=7/4$, and $C_\infty^2a_j/L_j=96$, the exact witness in Appendix~\ref{app:comparison}. The root satisfies $z_j^4=u\xi_j^2(e_j+z_j)$; the benchmark is $Y=\xi_j\sqrt{96u}$. The root gives a bound, not a measurement or a superconducting transition temperature. Source: \texttt{note/figures/make\_figures.py}, using Eqs.~\eqref{eq:bound} and \eqref{eq:linear} in \texttt{note/main.tex}.}
   \label{fig:bound}
 \end{figure}
-\noindent Table~\ref{tab:results} collects the hypotheses and claim boundaries. The statements are given in full above; proofs and the detailed comparison argument are in Appendices~\ref{app:static}, \ref{app:quantum}, and \ref{app:comparison}.
+\FloatBarrier
+At the witness the theorem root equation gives $z_j^4=u\xi_j^2(e_j+z_j)$, with $e_H=1$ and $e_S=7/4$. At $\xi_j=1/\sqrt{512}$, the exact benchmark is $Y=3/8$ and the roots satisfy $z_H<0.205$ and $z_S<0.233$. These decimals are certified ceilings, not the values of the exact-root curves.
 
-\begin{table}[!ht]
+Table~\ref{tab:results} collects the hypotheses and claim boundaries. The decay condition is sufficient, not necessary; outside its stated parameter range the theorem makes no claim. The final row records the unresolved question of linearity at fixed positive filling and fixed $u$.
+
+\begin{table}[!htb]
   \centering
   \small
   \setlength{\tabcolsep}{3pt}
@@ -94,10 +101,6 @@ For the normalized existence witness, fix $u=3/4$ and $C_\infty^2a_j(n)/L_j=96$,
   \label{tab:results}
 \end{table}
 \FloatBarrier
-The decay condition is sufficient, not necessary; outside its stated parameter range the theorem makes no claim. The final row of Table~\ref{tab:results} records the unresolved question of linearity at fixed positive filling and fixed $u$.
-
-\newpage
-
 \appendix
 \section{The annealed static state}\label{app:static}
 At fixed displacement, the electronic Gibbs state in either ensemble is diagonal in occupations of a one-body eigenbasis. On the wedge space indexed by $i<j$, use $\Gamma_{ij,kl}=\langle c_i^\dagger c_j^\dagger c_l c_k\rangle$. Its eigenvalues in the energy basis are joint occupation probabilities in $[0,1]$. Unitary change of basis and averaging with the positive electronic-partition-weighted displacement law preserve the bound. Thus $\|\Gamma\|/L^2\le L^{-2}$, excluding Yang pair off-diagonal long-range order even for system-size-dependent eigenvectors.
@@ -222,6 +225,10 @@ The companion proof and the rational and Lean replays record the fixed-density a
 \artifact{Article DOI}{\ADIABATICDOI}
 \artifact{Supplement DOI}{\ADIABATICSUPPDOI}
 \par\noindent Source repository: \href{\ADIABATICREPO}{\nolinkurl{github.com/SuperMatics-Inc/slow-phonon-pair-suppression}}
+
+\paragraph{Funding.} This work was supported by SuperMatics Inc., which employs the author and provided computing resources; no external grant was received.
+
+\paragraph{AI use.} Independent proof reviews were carried out by separate AI agents. AI agents generated proofs, certificates, code, and manuscript drafts and edits under D. Rens' direction and review.
 
 {\raggedright
 \bibliographystyle{plain}

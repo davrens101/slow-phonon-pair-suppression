@@ -15,14 +15,14 @@ This repository accompanies the paper [10.5281/zenodo.24366508](https://doi.org/
 
 | Result | Conditions and claim boundary | Status |
 | :-- | :-- | :-- |
-| Static endpoint | At $\Omega=0$ and $\tau>0$, $0\le\Gamma\le I$ on the normalized antisymmetric two-particle space indexed by ordered pairs $i<j$. Thermodynamic isothermal electronic helicity vanishes at fixed finite chemical potential or fixed limiting canonical density $0<n<2$. Empty and full sectors have zero helicity at every volume; the full sector has $\Gamma=I$. | proved |
-| Slow phonons | At $t,U,\Omega>0$, $(E,L_*)=(t,2^{26})$ for Holstein and $(t+U,2^{40})$ for bond SSH; for $\tau>0$ and $\tau^4\ge L_*U\Omega^2(E+\tau)$, the stated fixed finite-support electronic correlations decay exponentially in uniform grand-canonical volumes and interior-density periodic canonical thermodynamic limits. The defined $T_{\rm pair}$ obeys $k_BT_{\rm pair}\le\tau_*$; fixed-momentum oscillations and multiplicative logarithms are allowed. This is not a finite-mass helicity or phonon-dressed-order bound, and $U=0$ is handled by the free model. | proved |
+| Static endpoint | At $\Omega=0$ and $\tau>0$, $0\le\Gamma\le I$ on the normalized antisymmetric two-particle space indexed by ordered spin-orbital pairs $i<j$. Thermodynamic isothermal electronic helicity vanishes at fixed finite chemical potential or fixed limiting canonical density $0<n<2$. Empty and full sectors have zero helicity at every volume; the full sector has $\Gamma=I$. | proved |
+| Slow phonons | At $t,U,\Omega>0$, set $(E,L_*)=(t,2^{26})$ for Holstein and $(t+U,2^{40})$ for bond SSH. For $\tau>0$ and $\tau^4\ge L_*U\Omega^2(E+\tau)$, equal-time two-point correlations of fixed finite-support electronic fields of opposite nonzero even charge decay exponentially, uniformly in grand-canonical volume and real chemical potential and in thermodynamic limits of periodic canonical states at fixed interior density. Let $T_{\rm pair}$ be the supremum of temperatures with algebraic correlations of some fixed finite-support charge-two electronic field in those states, or zero if none. Fixed-momentum oscillations and multiplicative logarithms are allowed. Then $k_BT_{\rm pair}\le\tau_*$, the positive root of $\tau_*^4=L_*U\Omega^2(E+\tau_*)$. An ordinary Berezinskii-Kosterlitz-Thouless (BKT) transition detected by those fields obeys the bound without assuming the jump. There is no positive-mass finite-volume canonical correlation or flux-response claim, no bound on finite-mass helicity or a helicity-only transition, and no bound on order detectable only by phonon-dressed operators. At $U=0$, use the free model directly. | proved |
 | Bare-scale comparison | For $t,U,\Omega>0$, $3/4<n<1$, $1/2<u<1$, $1/4<Y<1/2$, and $64L_*<C_\infty^2a_j(n)<128L_*$, $\tau_*<tY$ while both sufficient stiffness crossings exceed $9/16$. The BKT interpretation assumes the conventional charge-two jump. | proved |
 | Linear comparison | At fixed positive regular filling and fixed $u>0$ as $x=\Omega/t\to0$, whether the bound is linear in $\Omega$ remains unresolved. | open |
 
-## Readable revision
+## Manuscript
 
-This checkout preserves the original version 1.0.0 deposits identified by the DOIs above and also contains an un-deposited, 11-page readable manuscript revision. The locally built `origin/main` baseline was 8 pages. The revision PDF is generated at `_readable/main.pdf` by the recipe in [BUILD.md](BUILD.md) and is not tracked.
+[Read the manuscript PDF](note/main.pdf). The DOI links above identify the original version 1.0.0 deposits.
 
 ## Reproduce the checks
 
@@ -32,7 +32,7 @@ For the finite Lean lemmas, enter `lean/`, install the pinned toolchain and run 
 
 For a pinned Tectonic build and clean-archive recipe, see [BUILD.md](BUILD.md). The source includes citations only, not third-party papers.
 
-Code is licensed under Apache-2.0; the paper is available under CC BY 4.0. DOI links resolve once the records are published. The GitHub Zenodo integration is not enabled for this repository.
+Code is licensed under Apache-2.0; the paper is available under CC BY 4.0. The GitHub Zenodo integration is not enabled for this repository.
 
 ## How to cite
 

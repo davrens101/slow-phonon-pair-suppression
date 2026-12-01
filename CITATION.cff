@@ -1,13 +1,10 @@
 cff-version: 1.2.0
 message: Please cite the original preprint (10.5281/zenodo.24366508) and its replay supplement (10.5281/zenodo.24366511).
 abstract: >-
-  This repository accompanies the original version 1.0.0 preprint and replay supplement
-  deposits. It also contains an un-deposited, 11-page readable revision of the 8-page
-  manuscript built from origin/main. The paper proves a slow-phonon bound on fixed local
-  electronic pair correlations in the spinful Holstein and bond SSH models under stated
-  conditions. It is not a general ceiling on superconductivity, a finite-mass helicity
-  theorem, or a prediction of a nonzero transition. The DOI continues to identify the
-  original deposited preprint.
+  The paper proves a slow-phonon bound on fixed local electronic pair correlations in
+  the spinful Holstein and bond Su-Schrieffer-Heeger models under stated conditions.
+  It is not a general ceiling on superconductivity, a finite-mass helicity theorem,
+  or a prediction of a nonzero transition.
 title: Suppression of electronic pair order for slow lattice phonons
 authors:
   - family-names: Rens
