@@ -3,7 +3,26 @@ Research record: [Suppression of electronic pair order for slow lattice phonons]
 
 Davis Rens, SuperMatics Inc. (ORCID 0000-0001-5839-5197).
 
+## Summary
+
 This repository accompanies the paper [10.5281/zenodo.24366508](https://doi.org/10.5281/zenodo.24366508) and its replay supplement [10.5281/zenodo.24366511](https://doi.org/10.5281/zenodo.24366511). The paper studies the spinful Holstein and bond SSH models without direct electron interactions. The proven slow-phonon bound concerns the decay of fixed local electronic correlations under the stated conditions. It is not a general ceiling on superconductivity, a finite-mass helicity theorem, or a prediction of a nonzero transition.
+
+## Key figure
+
+![The theorem's upper-bound roots compared with the exact bare benchmark; plotted bounds are not measurements](note/figures/bound-vs-benchmark.png)
+
+## Results at a glance
+
+| Result | Conditions and claim boundary | Status |
+| :-- | :-- | :-- |
+| Static endpoint | At $\Omega=0$ and $\tau>0$, $0\le\Gamma\le I$ on the normalized antisymmetric two-particle space indexed by ordered pairs $i<j$. Thermodynamic isothermal electronic helicity vanishes at fixed finite chemical potential or fixed limiting canonical density $0<n<2$. Empty and full sectors have zero helicity at every volume; the full sector has $\Gamma=I$. | proved |
+| Slow phonons | At $t,U,\Omega>0$, $(E,L_*)=(t,2^{26})$ for Holstein and $(t+U,2^{40})$ for bond SSH; for $\tau>0$ and $\tau^4\ge L_*U\Omega^2(E+\tau)$, the stated fixed finite-support electronic correlations decay exponentially in uniform grand-canonical volumes and interior-density periodic canonical thermodynamic limits. The defined $T_{\rm pair}$ obeys $k_BT_{\rm pair}\le\tau_*$; fixed-momentum oscillations and multiplicative logarithms are allowed. This is not a finite-mass helicity or phonon-dressed-order bound, and $U=0$ is handled by the free model. | proved |
+| Bare-scale comparison | For $t,U,\Omega>0$, $3/4<n<1$, $1/2<u<1$, $1/4<Y<1/2$, and $64L_*<C_\infty^2a_j(n)<128L_*$, $\tau_*<tY$ while both sufficient stiffness crossings exceed $9/16$. The BKT interpretation assumes the conventional charge-two jump. | proved |
+| Linear comparison | At fixed positive regular filling and fixed $u>0$ as $x=\Omega/t\to0$, whether the bound is linear in $\Omega$ remains unresolved. | open |
+
+## Readable revision
+
+This checkout preserves the original version 1.0.0 deposits identified by the DOIs above and also contains an un-deposited, 11-page readable manuscript revision. The locally built `origin/main` baseline was 8 pages. The revision PDF is generated at `_readable/main.pdf` by the recipe in [BUILD.md](BUILD.md) and is not tracked.
 
 ## Reproduce the checks
 
@@ -11,7 +30,7 @@ With Python 3.12 or newer, run `python -B replay.py --all-mutants`. This standar
 
 For the finite Lean lemmas, enter `lean/`, install the pinned toolchain and run `lake exe cache get` followed by `lake build`. The pinned Mathlib revision and transitive dependencies are recorded in `lakefile.toml` and `lake-manifest.json`. The Lean lemmas and rational replay do not formalize the paper's analytic, infinite-volume or ensemble arguments. The expanded proof is in `RIGOR.md`.
 
-To build the paper, run `tectonic main.tex` from `note/`, or run `pdflatex main.tex`, `bibtex main`, and `pdflatex main.tex` twice more. The source includes citations only, not third-party papers.
+For a pinned Tectonic build and clean-archive recipe, see [BUILD.md](BUILD.md). The source includes citations only, not third-party papers.
 
 Code is licensed under Apache-2.0; the paper is available under CC BY 4.0. DOI links resolve once the records are published. The GitHub Zenodo integration is not enabled for this repository.
 

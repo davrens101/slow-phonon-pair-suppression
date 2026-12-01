@@ -2,11 +2,22 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Suppression of electronic pair order for slow lattice phonons},
+  pdfauthor={Davis Rens}
+}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{placeins}
 \newcommand{\DOI}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
 \newtheorem{theorem}{Theorem}
 \DeclareMathOperator{\tr}{tr}
 \title{Suppression of electronic pair order for slow lattice phonons}
-\author{Davis Rens\\SuperMatics Inc.\\ORCID 0000-0001-5839-5197}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\
+ORCID 0000-0001-5839-5197}
 \date{}
 \providecommand{\ADIABATICDOI}{10.5281/zenodo.24366508}
 \providecommand{\ADIABATICSUPPDOI}{10.5281/zenodo.24366511}
@@ -16,13 +27,27 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study the spinful Holstein and bond SSH Hamiltonians without direct electron interactions, holding the spring constant and force fixed as the ion mass increases. At positive temperature in the annealed static model, the electronic pair density matrix has norm at most one and the thermodynamic equilibrium helicity vanishes. At positive phonon energy $\Omega$ we prove exponential decay of equal-time correlations of fixed local electronic fields of opposite nonzero even charge above an explicit threshold of order $\Omega^{1/2}$. The result transfers to fixed interior density. It also gives a nonempty strict comparison region below the bare Fermi-surface benchmark $C_\infty\Omega\sqrt{\lambda_{\rm FS}}$ near, but not at, the square-lattice van Hove filling. At fixed regular filling the theorem does not establish a bound linear in $\Omega$.
+We study the spinful Holstein and bond SSH models without direct electron interactions as the lattice vibrations become slow at fixed hopping, spring constant, and force. At positive temperature in the annealed static limit, the electronic two-particle density matrix satisfies $0\le\Gamma\le I$ and the thermodynamic isothermal electronic helicity modulus vanishes. At positive phonon energy, we prove exponential decay of equal-time correlations between fixed finite-support electronic fields of opposite nonzero even charge under an explicit temperature condition; this gives an $O(\Omega^{1/2})$ upper bound on the defined algebraic-correlation temperature at fixed $t,U>0$. The result also gives a strict comparison region below a bare Fermi-surface benchmark, while a linear-in-$\Omega$ bound at fixed regular filling remains open.
 \end{abstract}
 
-\section{Model and statements}
-Take nearest-neighbor square tori of side $L$ with two spin species, bare hopping $-t$, and independent neutral harmonic oscillators. Write $\tau=k_BT$, $\beta=1/\tau$, $U=F^2/K$, and $\Omega=\hbar\sqrt{K/m}$. The energy coordinate $b=FX$ multiplies $B_\alpha$, the site occupation for Holstein or $\sum_\sigma(c_{i\sigma}^\dagger c_{j\sigma}+\mathrm{h.c.})$ on an undirected bond for bond Su--Schrieffer--Heeger (SSH). In both cases $\|B_\alpha\|\le2$. There are no direct electron interactions. At $\Omega=0$ use the Gaussian coordinate integral with variance $U/\beta$, weighted by the full electronic partition function. Subtract the free oscillator free energy throughout.
+\section{Overview}
+The question is whether slow lattice vibrations can support long-range electronic pair correlations in two square-lattice electron-phonon models without direct electron interactions. The hopping amplitude $t$, spring constant $K$, and force $F$ are held fixed as the ion mass $m$ grows. Thus $U=F^2/K$ stays fixed while the phonon energy $\Omega=\hbar\sqrt{K/m}$ decreases; temperature is written $\tau=k_BT$.
 
-\begin{theorem}[Static endpoint]
+At the annealed static endpoint $\Omega=0$ and positive temperature, the normalized electronic pair-density matrix is bounded between zero and the identity, and the thermodynamic isothermal electronic helicity modulus vanishes under the ensemble conditions in Theorem~\ref{thm:static}. For $\Omega>0$, Theorem~\ref{thm:slow} gives a sufficient condition for exponential decay of equal-time correlations between fixed finite-support electronic fields of opposite nonzero even charge. It transfers to periodic thermodynamic canonical states at fixed interior density. Define $T_{\rm pair}$ as the supremum of temperatures with algebraic correlations of some fixed finite-support charge-two electronic field in these states, or zero if none. The theorem bounds this algebraic-correlation temperature; it does not predict a nonzero transition.
+
+Figure~\ref{fig:argument} separates the two theorem branches. The static endpoint is treated on its own; for $\Omega>0$, the proof controls nonzero temporal modes and a connected expansion with charged insertions, then transfers decay to fixed-density thermodynamic states. Proof details appear in Appendices~\ref{app:static} and~\ref{app:quantum}; the comparison argument is in Appendix~\ref{app:comparison}. The scope is limited to the stated local electronic fields: the result does not bound finite-mass helicity, order visible only through phonon-dressed operators, or a transition detectable only by helicity. The linear-in-$\Omega$ comparison at fixed regular filling remains open.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.94\linewidth]{figures/overview-path.pdf}
+  \caption{Argument map for the two results. The static endpoint is treated separately; for positive phonon energy the nonzero temporal modes feed a connected expansion with charged insertions and a fixed-density transfer. Source: \texttt{note/figures/make\_figures.py}, arranged from the proof route in \texttt{note/main.tex}. This diagram is not data.}
+  \label{fig:argument}
+\end{figure}
+\FloatBarrier
+\section{Models and headline statements}
+Take nearest-neighbor square tori of side $L$ with two spin species, bare hopping $-t$, and independent neutral harmonic oscillators. Write $\tau=k_BT$, $\beta=1/\tau$, $U=F^2/K$, and $\Omega=\hbar\sqrt{K/m}$. The energy coordinate $b=FX$ multiplies $B_\alpha$, the site occupation for Holstein or $\sum_\sigma(c_{i\sigma}^\dagger c_{j\sigma}+\mathrm{h.c.})$ on an undirected bond for bond Su-Schrieffer-Heeger (SSH). In both cases $\|B_\alpha\|\le2$. There are no direct electron interactions. At $\Omega=0$ use the Gaussian coordinate integral with variance $U/\beta$, weighted by the full electronic partition function. Subtract the free oscillator free energy throughout.
+
+\begin{theorem}[Static endpoint]\label{thm:static}
 At $\Omega=0$ and $\tau>0$, the electronic two-particle density matrix on the normalized antisymmetric two-particle space satisfies $0\le\Gamma\le I$, when indexed by ordered spin-orbital pairs $i<j$. The isothermal electronic helicity modulus vanishes in the thermodynamic limit at fixed finite chemical potential or fixed limiting canonical density $0<n<2$. The empty and full sectors have zero helicity at every volume; the full sector has $\Gamma=I$.
 \end{theorem}
 \begin{theorem}[Slow-phonon regime]\label{thm:slow}
@@ -38,7 +63,43 @@ then equal-time two-point correlations of fixed finite-support electronic fields
 An ordinary BKT transition detected by those fields obeys the bound without assuming the jump. There is no positive-mass finite-volume canonical correlation or flux-response claim, no bound on a helicity-only transition, and no bound on order detectable only by phonon-dressed operators. At $U=0$ use the free model directly.
 \end{theorem}
 
-\section{The annealed static state}
+
+\section{A quantitative comparison}
+For the bare benchmark, let $x=\Omega/t$, $u=U/t$, $e_j=E/t$, and $L_j=L_*$ for model $j$, where $j=H$ denotes Holstein and $j=S$ denotes bond SSH. Write $\xi_j=\sqrt{L_j}\,x$ and $z_j=\tau_*/t$. Define $Y=C_\infty x\sqrt{\lambda_{\rm FS}}$, with $\lambda_{\rm FS}=a_j(n)u$. Here $N_0$ is the bare density of states per spin per site, $\mu_0$ is the bare Fermi energy, $a_H=tN_0(\mu_0)$, and $a_S=4tN_0(\mu_0)[1+(\mu_0/(4t))^2]$. The exact benchmark coefficient is $C_\infty=\sqrt{\sup\sigma(\mathcal G_2)}/(2\pi)$, where $\mathcal G_2$ is the soft-kernel operator defined in Appendix~\ref{app:comparison}.
+
+For the normalized existence witness, fix $u=3/4$ and $C_\infty^2a_j(n)/L_j=96$, so $Y=\xi_j\sqrt{96u}$. The theorem root equation gives $z_j^4=u\xi_j^2(e_j+z_j)$. Figure~\ref{fig:bound} plots the positive roots for $e_H=1$ and $e_S=7/4$ against $Y$ over $1/4<Y<1/2$. The plotted roots are the theorem's sufficient upper bound, not a transition temperature or a measurement. At $\xi_j=1/\sqrt{512}$, the exact benchmark is $Y=3/8$ and the calculated roots are approximately $z_H=0.205$ and $z_S=0.232$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.94\linewidth]{figures/bound-vs-benchmark.pdf}
+  \caption{Positive root $z_j=\tau_*/t$ of Eq.~\eqref{eq:bound} and bare benchmark $Y$, plotted against $\xi_j=\sqrt{L_j}\,\Omega/t$. Parameters are $u=3/4$, $e_H=1$, $e_S=7/4$, and $C_\infty^2a_j/L_j=96$, the exact witness in Appendix~\ref{app:comparison}. The root satisfies $z_j^4=u\xi_j^2(e_j+z_j)$; the benchmark is $Y=\xi_j\sqrt{96u}$. This plots the bound, not a measurement or $T_c$. Source: \texttt{note/figures/make\_figures.py}, using Eqs.~\eqref{eq:bound} and \eqref{eq:linear} in \texttt{note/main.tex}.}
+  \label{fig:bound}
+\end{figure}
+\noindent Table~\ref{tab:results} collects the hypotheses and claim boundaries. The statements are given in full above; proofs and the detailed comparison argument are in Appendices~\ref{app:static}, \ref{app:quantum}, and \ref{app:comparison}.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{8.5cm} >{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{2.1cm}}
+    Result & Conditions and scope & Status & Location \\
+    \hline
+    Static endpoint & $\Omega=0$, $\tau>0$, with the pair matrix on the normalized antisymmetric two-particle space indexed by ordered spin-orbital pairs $i<j$. $0\le\Gamma\le I$. The isothermal electronic helicity vanishes in the thermodynamic limit at fixed finite chemical potential or fixed limiting canonical density $0<n<2$. Empty and full sectors have zero helicity at every volume; the full sector has $\Gamma=I$. & proved & Theorem~\ref{thm:static} \\
+    Slow-phonon decay & $t,U,\Omega>0$; $(E,L_*)=(t,2^{26})$ for Holstein and $(t+U,2^{40})$ for bond SSH; $\tau>0$ and $\tau^4\ge L_*U\Omega^2(E+\tau)$. Equal-time two-point correlations of fixed finite-support electronic fields of opposite nonzero even charge decay exponentially, uniformly in grand-canonical volume and real chemical potential, and in thermodynamic limits of periodic canonical states at fixed interior density. Define $T_{\rm pair}$ as the supremum of temperatures with algebraic correlations of some fixed finite-support charge-two electronic field in these states, or zero if none; fixed-momentum oscillations and multiplicative logarithms are allowed. Then $k_BT_{\rm pair}\le\tau_*$, where $\tau_*^4=L_*U\Omega^2(E+\tau_*)$. An ordinary BKT transition detected by those fields obeys the bound without assuming the jump. No positive-mass finite-volume canonical correlation or flux-response claim, no helicity-only transition bound, and no bound on order detectable only by phonon-dressed operators is asserted. At $U=0$ use the free model directly. & proved & Theorem~\ref{thm:slow} \\
+    Strict bare-scale comparison & $t,U,\Omega>0$; $3/4<n<1$, $1/2<u<1$, $1/4<Y<1/2$, and $64L_*<C_\infty^2a_j(n)<128L_*$. Then $\tau_*<tY$; both sufficient stiffness crossings exceed $9/16$. Interpreting those crossings as BKT criteria assumes the conventional charge-two jump. & proved & Appendix~\ref{app:comparison} \\
+    Linear comparison & At a fixed positive regular filling and fixed $u>0$ as $x=\Omega/t\to0$, whether the bound is linear in $\Omega$ remains unresolved. & open & Appendix~\ref{app:comparison}
+  \end{tabular}
+  \caption{Results at a glance. The status labels match the proof record; the bare-scale comparison is not a square-lattice Eliashberg onset or a measured transition.}
+  \label{tab:results}
+\end{table}
+\FloatBarrier
+The decay condition is sufficient, not necessary; outside its stated parameter range the theorem makes no claim. The final row of Table~\ref{tab:results} records the unresolved question of linearity at fixed positive filling and fixed $u$.
+
+\newpage
+
+\appendix
+\section{The annealed static state}\label{app:static}
 At fixed displacement, the electronic Gibbs state in either ensemble is diagonal in occupations of a one-body eigenbasis. On the wedge space indexed by $i<j$, use $\Gamma_{ij,kl}=\langle c_i^\dagger c_j^\dagger c_l c_k\rangle$. Its eigenvalues in the energy basis are joint occupation probabilities in $[0,1]$. Unitary change of basis and averaging with the positive electronic-partition-weighted displacement law preserve the bound. Thus $\|\Gamma\|/L^2\le L^{-2}$, excluding Yang pair off-diagonal long-range order even for system-size-dependent eigenvectors.
 
 For the helicity, put total electron twist $\phi=\phi_A+\phi_B$ on two parallel cuts separated by $\lfloor L/2\rfloor$. Gauge equivalence makes only their sum relevant. The pair phase gradient is $2\phi/L$ and the helicity per site is $-\tau\partial_A\partial_B\log Z/4$ at zero twist. Each first partition derivative vanishes by transposition for every displacement and fugacity, and the Hamiltonian has no mixed derivative because the cuts are disjoint. The conditional mixed log derivative therefore averages without a displacement covariance.
@@ -51,7 +112,7 @@ For canonical coefficient extraction let $D=2L^2$, $a_N=[z^N]\det(1+z e^{-\beta 
 
 On the complementary arcs $|\theta|\in[\pi/2,\pi]$, differentiate the trace instead of the log. In a real eigenbasis each cut current is pure imaginary with zero diagonal. The two bilinear insertions must undo the same one-orbital swap; for a pair $i,j$ they leave a product trace on the spectators. Each active Boltzmann weight on the simplex is a geometric interpolant of two endpoint weights, bounded in sum by the sum of the endpoints. The spectator product, divided by its real-fugacity counterpart, is bounded by $e^{-v+1/2}$, since $|1-p+p e^{i\theta}|\le e^{-p(1-p)}$ and only two modes were omitted. Thus $|\partial_A\partial_B Z_\theta|/Z_0$ is bounded by a polynomial times $e^{-v+1/2}$. On the first arcs the earlier log estimate applies with $|Z_\theta|\le Z_0$ and zero first derivatives. Circle extraction and the factor at most $D+1$ for normalization prove the canonical result; both bounds beat every inverse power on the chosen cutoff. This is an isothermal flux calculation, not a statement about the Drude weight.
 
-\section{Quantum phonons: the small parameter}
+\section{Quantum phonons: the small parameter}\label{app:quantum}
 The harmonic thermal Wick expansion is equivalent to a time-ordered Gaussian integral. In energy coordinates its covariance is
 \[
  \frac U\beta\sum_{k\in\mathbb Z}\frac{\Omega^2 e^{i\nu_k(u-v)}}{\nu_k^2+\Omega^2},\qquad \nu_k=\frac{2\pi k}{\beta}.
@@ -60,7 +121,7 @@ This is the Fourier inverse of the periodic oscillator operator, with the prefac
 \[
  +\frac12\sum_\alpha\int_0^\beta du\,dv\,D_*(u,v)B_\alpha(u)B_\alpha(v).
 \]
-The equality denotes a time-ordered series, not an equal-time operator identity. In each finite-volume sector the electronic Hilbert space is finite dimensional and the linear matrix potential is norm-bounded by a constant times the sum of absolute coordinates. The matrix-valued harmonic Feynman--Kac formula gives the normalized Gaussian path trace; alternatively truncate the potentials and take the form limit, dominated in the path integral by Gaussian exponential moments of the integrated absolute field. Wick contraction of the path expansion gives the factor $1/2$ and both Dyson signs cancel. Holstein retains arbitrary real static potentials.
+The equality denotes a time-ordered series, not an equal-time operator identity. In each finite-volume sector the electronic Hilbert space is finite dimensional and the linear matrix potential is norm-bounded by a constant times the sum of absolute coordinates. The matrix-valued harmonic Feynman-Kac formula gives the normalized Gaussian path trace; alternatively truncate the potentials and take the form limit, dominated in the path integral by Gaussian exponential moments of the integrated absolute field. Wick contraction of the path expansion gives the factor $1/2$ and both Dyson signs cancel. Holstein retains arbitrary real static potentials.
 
 For SSH it is necessary to handle unbounded hopping. Independently for each bond draw $x$ from the Gaussian conditioned on $|x|\le R=4096(t+U+\tau)$. Replace it by an independent tail value with the original tail probability. This yields exactly the unrestricted Gaussian. Relative to the free hopping $-t+x$, the tail integral gives a factor $1+W_x$, with
 \[
@@ -74,15 +135,15 @@ In the absolute coefficient norm assigning a factor $e^{4m}$ to a vertex with $2
 Indeed $4e^4<256$, $|b-x|\le2|b|$, and $512|b|\le b^2/(4U)$ in the tail. The formal $\log(1+W_x)$ converges absolutely in this submultiplicative norm and costs at most $2\|W_x\|$. Its vertices still occupy at most one bond. Including the two orientations, the per-site tail cost is $8e^{-\beta R^2/(8U)}$. The nonzero-mode vertex costs at most $(2/3)e^8 U\beta^3\Omega^2\le4096 U\beta^3\Omega^2$ per oscillator, because it contains at most $16$ monomial products with four fields and the time integral gives $\beta^2$.
 For a coefficientwise bound at fixed labels and times, represent each ordered vertex by a full time cube with the factor $1/m!$. Each specified valence-$2m$ coefficient is bounded by $\int_{|b|>R}(2|b|)^m/m!\,d\gamma(b)$ before summing its four monomial choices per occurrence of $B$. Use the positive convolution series $\sum_{k\ge1}W^k/k$ to bound the log coefficients. Integration and valence weighting give the same budget, independent of the reference coordinates. For the quantum vertex use the uniform pointwise covariance bound before summing labels and integrating times.
 
-\section{Connected expansion and fixed density}
+\subsection{Connected expansion and fixed density}
 Let $h$ be the reference one-body Hamiltonian and $J$ a bound on its hopping magnitudes. Center the diagonal weight $W=\exp(a d)$ at any row or column site, with $d$ the graph distance to that site and $a=(1+16\beta J)^{-1}$. The Schur estimate gives $\|WhW^{-1}-h\|\le4J(e^a-1)\le8Ja$, so for $P=WhW^{-1}-h$ we have $\beta\|P\|\le1/2$. The same estimate holds for $W^{-1}$. The odd-frequency resolvent has norm at most $1/|\omega_k|$, its conjugate at most $2/|\omega_k|$, and their difference at most $2\|P\|/\omega_k^2$. The free ordered covariance $C_h(v)$ has norm at most one. Its scalar identity jump cancels in the conjugated difference, whose resolvent series converges absolutely, including at the ordered coincident-time limits. Thus
 \[
 \|WC_h(v)W^{-1}\|\le1+\frac{2\|P\|}{\beta}\sum_{k\in\mathbb Z}\omega_k^{-2}\le\frac54,
 \qquad \frac1\beta\sum_{k\in\mathbb Z}\omega_k^{-2}=\frac{\beta}{4}.
 \]
-Taking a distance-weighted row or column and using Cauchy--Schwarz bounds the sum over a child anchor at fixed times and fixed leg offsets. Each leg can be one step from its anchor, so the edge weight $\exp(a d(x,x')/2)$ costs at most $e^a$ times the corresponding leg-to-leg weight. The torus sum of $\exp(-a d)$ is at most $(1+2/a)^2$. Hence the attachment bound is $e^a(5/4)(1+2/a)<30(1+4\beta J)$; we use $Q=64(1+4\beta J)$.
+Taking a distance-weighted row or column and using Cauchy-Schwarz bounds the sum over a child anchor at fixed times and fixed leg offsets. Each leg can be one step from its anchor, so the edge weight $\exp(a d(x,x')/2)$ costs at most $e^a$ times the corresponding leg-to-leg weight. The torus sum of $\exp(-a d)$ is at most $(1+2/a)^2$. Hence the attachment bound is $e^a(5/4)(1+2/a)<30(1+4\beta J)$; we use $Q=64(1+4\beta J)$.
 
-In a Wick determinant put a variable on each inter-vertex contraction. The Brydges--Kennedy forest formula \cite{bk} sums edge derivatives over forests with interpolation the least edge parameter on a path and zero between components. For a monomial, give labelled edge copies independent uniform weights and partition their cube by the greedy maximum spanning tree of each component. Non-tree copies lie below the minimum on the tree path. Factoring by components gives trees for the log. Each tree derivative contracts one unused leg at each end. The interpolation matrix is an integral of threshold partition matrices, hence a Gram matrix of unit vectors. Tensor the one-body space with these vectors: the minor is a free time-ordered thermal moment of fields with norms at most one. Trace H\"older gives the bound one, including prescribed equal-time order.
+In a Wick determinant put a variable on each inter-vertex contraction. The Brydges-Kennedy forest formula \cite{bk} sums edge derivatives over forests with interpolation the least edge parameter on a path and zero between components. For a monomial, give labelled edge copies independent uniform weights and partition their cube by the greedy maximum spanning tree of each component. Non-tree copies lie below the minimum on the tree path. Factoring by components gives trees for the log. Each tree derivative contracts one unused leg at each end. The interpolation matrix is an integral of threshold partition matrices, hence a Gram matrix of unit vectors. Tensor the one-body space with these vectors: the minor is a free time-ordered thermal moment of fields with norms at most one. Trace H\"older gives the bound one, including prescribed equal-time order.
 
 If $w_m$ is the per-site absolute coefficient mass of interaction vertices of valence $2m$, the rooted attachment sum is bounded by iteration from zero of
 \[
@@ -98,7 +159,7 @@ At $v=0$, cutting a bare bond costs at most $2\beta t$ in log partition. Cutting
 
 The equation for $\tau_*$ has a unique positive root because $\tau^4/(E+\tau)$ is strictly increasing from zero to infinity. It lies between $(AE)^{1/4}$ and $\max\{(2AE)^{1/4},(2A)^{1/3}\}$, by bounding each term on the right of \eqref{eq:bound} by half the budget at the proposed upper bound. The equation then gives $\tau_*=(L_*UE)^{1/4}\Omega^{1/2}+O(\Omega)$ at fixed $t,U>0$. This concerns the upper bound, not the asymptotic transition temperature.
 
-\section{Comparison with the bare Fermi-surface scale}
+\section{Comparison with the bare Fermi-surface scale}\label{app:comparison}
 Let $x=\Omega/t$, $u=U/t$, $e=E/t$, $d=\min(n,2-n)$, and $Y=C_\infty x\sqrt{\lambda_{\rm FS}}$. The exact benchmark coefficient is $C_\infty=\sqrt{\sup\sigma(\mathcal G_2)}/(2\pi)\simeq0.18273$ \cite{kaygamma,kay}. On $\ell^2(\mathbb N_0)$ the soft-kernel matrix is
 \[
  (\mathcal G_2)_{ij}=
