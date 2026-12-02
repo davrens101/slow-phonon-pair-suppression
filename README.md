@@ -1,3 +1,7 @@
+Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/slow-phonon-pair-suppression; archived copy with full history. Licence unchanged.
+
+Zenodo: <https://doi.org/10.5281/zenodo.24366508>
+
 # Suppression of electronic pair order for slow lattice phonons
 Research record: [Suppression of electronic pair order for slow lattice phonons](https://supermatics.io/research/slow-phonon-pair-suppression).
 
