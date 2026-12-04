@@ -13,8 +13,8 @@ title: Suppression of electronic pair order for slow lattice phonons
 authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: https://orcid.org/0000-0001-5839-5197
 doi: 10.5281/zenodo.24366508
-url: https://github.com/SuperMatics-Inc/slow-phonon-pair-suppression
+url: https://github.com/davrens101/slow-phonon-pair-suppression
 version: 1.0.0
