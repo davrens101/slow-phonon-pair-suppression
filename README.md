@@ -1,8 +1,11 @@
-Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
-
-Zenodo: <https://doi.org/10.5281/zenodo.24366508>
-
 # Suppression of electronic pair order for slow lattice phonons
+
+Replay exact arithmetic for a bound on pair order in the stated slow-phonon models.
+
+**Preprint, sole author: Davis Rens.** Lean covers the finite core only.
+
+Quick check (see dependencies below): `python -B replay.py --all-mutants`.
+
 Research record: [Suppression of electronic pair order for slow lattice phonons](https://doi.org/10.5281/zenodo.24366508).
 
 Davis Rens, SuperMatics (acquired 2026) (ORCID 0000-0001-5839-5197).
@@ -45,3 +48,5 @@ Code is licensed under Apache-2.0; the paper is available under CC BY 4.0. The G
 For citation, see the associated Zenodo records: [Suppression of electronic pair order for slow lattice phonons](https://doi.org/10.5281/zenodo.24366508); [Replay supplement for Suppression of electronic pair order for slow lattice phonons](https://doi.org/10.5281/zenodo.24366511).
 
 See [CITATION.cff](CITATION.cff) for citation metadata.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
